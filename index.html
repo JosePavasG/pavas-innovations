@@ -166,8 +166,8 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 .lb figcaption{align-items:flex-start}
 .lb figcaption strong{display:block;font-size:17px}
 .lb .lb-d{margin:6px 0 0;font-weight:400;font-size:15px;line-height:1.55;color:#c5d0db;max-width:70ch}
-.lb img{max-height:62vh}
-dialog.lb{overflow-y:auto}
+.lb img{height:min(62svh,70vw);max-height:none;object-fit:contain;background:#dddee3}
+dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh - max(72px,8svh) - 12px)}
 </style>
 </head>
 <body>
