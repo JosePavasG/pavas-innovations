@@ -163,6 +163,11 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){.wa-fab{transition:none}}
 .works article::after{content:"";position:absolute;inset:0;background:#0c161f;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
 .works article{contain:paint}
+.lb figcaption{align-items:flex-start}
+.lb figcaption strong{display:block;font-size:17px}
+.lb .lb-d{margin:6px 0 0;font-weight:400;font-size:15px;line-height:1.55;color:#c5d0db;max-width:70ch}
+.lb img{max-height:62vh}
+dialog.lb{overflow-y:auto}
 </style>
 </head>
 <body>
@@ -321,7 +326,7 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
   lb.innerHTML = '<figure><img alt=""><figcaption><span></span><span class="ctl"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></span></figcaption></figure><button type="button" class="lb-x" data-x aria-label="Cerrar">✕</button>';
   document.body.appendChild(lb);
   let cur = 0;
-  const show = k => { cur = (k + imgs.length) % imgs.length; const t = T[document.documentElement.lang] || T.es; lb.querySelector('img').src = 'img/' + imgs[cur]; lb.querySelector('img').alt = t.works[cur]; lb.querySelector('figcaption span').textContent = t.works[cur]; };
+  const show = k => { cur = (k + imgs.length) % imgs.length; const t = T[document.documentElement.lang] || T.es; lb.querySelector('img').src = 'img/' + imgs[cur]; lb.querySelector('img').alt = t.works[cur]; const cap = lb.querySelector('figcaption span'); cap.innerHTML = ''; const h = document.createElement('strong'); h.textContent = t.works[cur]; const d = document.createElement('p'); d.className = 'lb-d'; d.textContent = t.desc[cur]; cap.append(h, d); };
   let opener = null;
   document.getElementById('works').addEventListener('click', e => { const b = e.target.closest('button.open'); if (!b) return; opener = b; show(+b.dataset.k); lb.showModal(); });
   lb.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.d) show(cur + +b.dataset.d); else if ((b && 'x' in b.dataset) || e.target === lb) lb.close(); });
