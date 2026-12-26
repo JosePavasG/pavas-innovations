@@ -110,7 +110,6 @@ header{transition:box-shadow .3s ease}
 header .wrap{transition:padding .3s ease}
 
 header.compact{box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--cu);transform-origin:0 50%;transform:scaleX(0);z-index:6}
 .card{transition:transform .3s ease}
 .works article{will-change:transform}
 .card:hover{transform:translateY(-4px)}
@@ -118,7 +117,7 @@ header.compact{box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .works img{transition:transform .5s ease}
 @media(hover:hover){.works article:hover img.fg{transform:scale(1.03)}}
 .hero img{will-change:transform}
-@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}.works article:hover,.card:hover,.works article:hover img{transform:none}.progress{display:none}}
+@media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}.works article:hover,.card:hover,.works article:hover img{transform:none}}
 
 .works-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .hero .wrap>div{will-change:opacity,transform}
@@ -172,7 +171,6 @@ dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh
 </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
@@ -357,13 +355,12 @@ dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     targets.forEach(el => io.observe(el));
   } else targets.forEach(el => el.classList.add('in'));
-  const header = document.querySelector('header'), bar = document.querySelector('.progress'), heroImg = document.querySelector('.hero-media'), heroText = document.querySelector('.hero .wrap > div');
+  const header = document.querySelector('header'), heroImg = document.querySelector('.hero-media'), heroText = document.querySelector('.hero .wrap > div');
   let ticking = false;
   const worksEl = document.getElementById('works'); let cards = [];
   const onScroll = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     header.classList.toggle('compact', y > 20);
-    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     if (!reduce && y < innerHeight * 1.2) {
       const t = Math.min(y / innerHeight, 1);
       if (heroImg) { heroImg.style.scale = 1 + t * 0.18; heroImg.style.rotate = 'x ' + (t * 8) + 'deg'; heroImg.style.translate = '0 ' + (t * 60) + 'px'; }
