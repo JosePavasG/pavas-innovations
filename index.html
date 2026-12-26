@@ -69,8 +69,8 @@ nav a.cta{background:var(--cu);color:#fff}
 .contact .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .contact p{color:var(--soft)}
 
-.works{display:block;margin-top:32px;padding-bottom:4vh}
-.works article{position:sticky;top:calc(96px + var(--i) * 16px);height:min(70vh,600px);margin-bottom:8vh;border-radius:16px;overflow:hidden;transform-origin:50% 0;box-shadow:0 -10px 30px rgba(18,32,44,.10);background:#dfe1e5}
+.works{display:block;margin-top:32px;padding-bottom:32px}
+.works article{position:sticky;top:calc(96px + var(--i) * 16px);height:min(70svh,600px);margin-bottom:64px;border-radius:16px;overflow:hidden;transform-origin:50% 0;box-shadow:0 -10px 30px rgba(18,32,44,.10);background:#dfe1e5}
 .works article{display:flex;align-items:stretch;background:var(--navy);color:#FFFAF7}
 .works article img.bg{display:none}
 .works article img.fg{order:2;height:100%;width:auto;max-width:68%;aspect-ratio:auto;object-fit:cover;flex:none;margin-left:auto}
@@ -111,11 +111,12 @@ header .wrap{transition:padding .3s ease}
 
 header.compact{box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--cu);transform-origin:0 50%;transform:scaleX(0);z-index:6}
-.works article,.card{transition:transform .3s ease}
+.card{transition:transform .3s ease}
+.works article{will-change:transform}
 .card:hover{transform:translateY(-4px)}
 .works article{overflow:hidden}
 .works img{transition:transform .5s ease}
-.works article:hover img.fg{transform:scale(1.03)}
+@media(hover:hover){.works article:hover img.fg{transform:scale(1.03)}}
 .hero img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.js .reveal{opacity:1;transform:none;transition:none}.works article:hover,.card:hover,.works article:hover img{transform:none}.progress{display:none}}
 
@@ -313,7 +314,7 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 
 
   document.getElementById('works').innerHTML = imgs.map((f, k) =>
-    '<article style="--i:' + k + '"><img class="bg" src="img/' + f + '" alt="" loading="lazy"><img class="fg" src="img/' + f + '" alt="" loading="lazy"><span class="num">' + String(k + 1).padStart(2, '0') + ' / ' + String(imgs.length).padStart(2, '0') + '</span><div><h3>' + T.es.works[k] + '</h3><p class="wd">' + T.es.desc[k] + '</p></div><button type="button" class="open" data-k="' + k + '" aria-label="' + T.es.works[k] + '"></button></article>').join('');
+    '<article style="--i:' + k + '"><img class="bg" src="img/' + f + '" alt=""><img class="fg" src="img/' + f + '" alt="" decoding="async"><span class="num">' + String(k + 1).padStart(2, '0') + ' / ' + String(imgs.length).padStart(2, '0') + '</span><div><h3>' + T.es.works[k] + '</h3><p class="wd">' + T.es.desc[k] + '</p></div><button type="button" class="open" data-k="' + k + '" aria-label="' + T.es.works[k] + '"></button></article>').join('');
   const lb = document.createElement('dialog'); lb.className = 'lb';
   lb.innerHTML = '<figure><img alt=""><figcaption><span></span><span class="ctl"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button></span></figcaption></figure><button type="button" class="lb-x" data-x aria-label="Cerrar">✕</button>';
   document.body.appendChild(lb);
