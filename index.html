@@ -168,6 +168,7 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 .lb .lb-d{margin:6px 0 0;font-weight:400;font-size:15px;line-height:1.55;color:#c5d0db;max-width:70ch}
 .lb img{height:min(62svh,70vw);max-height:none;object-fit:contain;background:#dddee3}
 dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh - max(72px,8svh) - 12px)}
+.hero-media{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -394,6 +395,8 @@ dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh
   const go = k => { si = (k + slides.length) % slides.length; slides.forEach((im, j) => { im.classList.toggle('on', j === si); im.alt = j === si ? heroAlts()[j] : ''; }); dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === si))); };
   const start = () => { clearInterval(timer); if (!paused) timer = setInterval(() => go(si + 1), 3000); };
   dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.s); start(); }));
+  let hx = 0, hy = 0; hm.addEventListener('touchstart', e => { hx = e.touches[0].clientX; hy = e.touches[0].clientY; }, { passive: true });
+  hm.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - hx, dy = e.changedTouches[0].clientY - hy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { go(si + (dx < 0 ? 1 : -1)); start(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else start(); });
   go(0); start();
 }
