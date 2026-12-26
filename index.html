@@ -111,7 +111,7 @@ header .wrap{transition:padding .3s ease}
 
 header.compact{box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .card{transition:transform .3s ease}
-.works article{will-change:transform}
+
 .card:hover{transform:translateY(-4px)}
 .works article{overflow:hidden}
 .works img{transition:transform .5s ease}
@@ -160,7 +160,6 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 .wa-fab:hover{transform:scale(1.06)}
 .wa-fab:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.wa-fab{transition:none}}
-.works article::after{content:"";position:absolute;inset:0;background:#0c161f;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
 .works article{contain:paint}
 .lb figcaption{align-items:flex-start}
 .lb figcaption strong{display:block;font-size:17px}
@@ -357,33 +356,16 @@ dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh
   } else targets.forEach(el => el.classList.add('in'));
   const header = document.querySelector('header'), heroImg = document.querySelector('.hero-media'), heroText = document.querySelector('.hero .wrap > div');
   let ticking = false;
-  const worksEl = document.getElementById('works'); let cards = [];
   const onScroll = () => {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    const y = scrollY;
     header.classList.toggle('compact', y > 20);
     if (!reduce && y < innerHeight * 1.2) {
       const t = Math.min(y / innerHeight, 1);
       if (heroImg) { heroImg.style.scale = 1 + t * 0.18; heroImg.style.rotate = 'x ' + (t * 8) + 'deg'; heroImg.style.translate = '0 ' + (t * 60) + 'px'; }
       if (heroText) { heroText.style.opacity = 1 - t * 1.4; heroText.style.translate = '0 ' + (-t * 80) + 'px'; }
     }
-    if (!reduce && worksEl) {
-      const wr = worksEl.getBoundingClientRect();
-      if (wr.bottom > 0 && wr.top < innerHeight) {
-        const tops = cards.map(c => c.getBoundingClientRect());
-        cards.forEach((c, k) => {
-          if (k === cards.length - 1) return;
-          const pr = Math.min(Math.max(1 - (tops[k + 1].top - tops[k].top) / tops[k].height, 0), 1);
-          const v = Math.round(pr * 1000) / 1000;
-          if (c._pr === v) return;
-          c._pr = v;
-          c.style.transform = 'scale(' + (1 - v * 0.07) + ')';
-          c.style.setProperty('--dim', v * 0.3);
-        });
-      }
-    }
     ticking = false;
   };
-  cards = [...document.querySelectorAll('#works article')];
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
   const hm = document.querySelector('.hero-media'), slides = [...hm.querySelectorAll('img')], dots = [...hm.querySelectorAll('[data-s]')];
