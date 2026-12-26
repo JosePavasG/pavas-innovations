@@ -82,7 +82,7 @@ nav a.cta{background:var(--cu);color:#fff}
 .works article .num{position:absolute;top:clamp(20px,3vw,40px);left:clamp(20px,3vw,40px);font:700 14px/1 Poppins,Arial,sans-serif;letter-spacing:.1em;color:var(--cu)}
 @media(max-width:700px){.works article .num{top:14px;left:16px;background:rgba(29,47,62,.85);padding:6px 9px;border-radius:999px}}
 .works article h3{font-size:clamp(17px,2vw,22px)}
-@media(max-width:700px){.works article{height:auto;top:calc(70px + var(--i) * 10px)}.works article img.fg{height:auto;flex:none;aspect-ratio:4/3}}
+@media(max-width:700px){.works article{height:auto;position:relative;top:auto;margin-bottom:24px;box-shadow:none;contain:none}.works article img.fg{height:auto;flex:none;aspect-ratio:4/3}}
 .works article{overflow:hidden}
 .works img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e6e9ec}
 .works div{padding:14px 20px 16px}
@@ -167,6 +167,9 @@ dialog.lb::backdrop{background:rgba(12,22,31,.88);backdrop-filter:blur(4px)}
 .lb img{height:min(62svh,70vw);max-height:none;object-fit:contain;background:#dddee3}
 dialog.lb{overflow-y:auto;margin:max(72px,8svh) auto auto;max-height:calc(100svh - max(72px,8svh) - 12px)}
 .hero-media{touch-action:pan-y}
+html,body{overflow-x:hidden}
+.hero{overflow-x:clip}
+@supports not (overflow:clip){.hero{overflow-x:hidden}}
 </style>
 </head>
 <body>
